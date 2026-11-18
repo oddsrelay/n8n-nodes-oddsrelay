@@ -1,7 +1,8 @@
 # n8n-nodes-oddsrelay
 
-An [n8n](https://n8n.io/) community node for [OddsRelay](https://oddsrelay.io), the pre-match odds API for UK and
-Irish bookmakers, with Betfair, Smarkets and Matchbook lay prices. Read matched boards (bookmaker back
+An [n8n](https://n8n.io/) community node for [OddsRelay](https://oddsrelay.io), the odds API for bookmakers in the
+UK & Ireland and 20 more regions: raw prices everywhere, and UK and Irish bookmakers matched to Betfair, Smarkets
+and Matchbook lay prices. Read matched boards (bookmaker back
 prices paired with exchange lay prices), the raw board of every price, one event's prices, and the sport, event
 and bookmaker lists behind them, in any workflow or as a tool for an n8n AI Agent.
 
@@ -45,7 +46,8 @@ encrypted, and the node never writes it to its output or its error messages.
 
 Lists take **Return All** or a **Limit**. The bookmaker and exchange filters load their choices from the API, and
 the sport for Event, Get Many can be picked from a searchable list or typed as a key such as
-`soccer_england_premier_league`. Most operations also take a **Region** (left empty, the API uses `uk`); the odds
+`soccer_england_premier_league`. Most operations also take a **Region** (left empty, the API uses `uk`; Get Matched is
+served for `uk` only, and Get Raw also takes a comma list of international codes such as `us,global`); the odds
 operations take an **Odds Format** (decimal or moneyline) and a **Date Format** (ISO 8601 or Unix seconds).
 
 ## Token Spend

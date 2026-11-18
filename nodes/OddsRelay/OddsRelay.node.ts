@@ -138,7 +138,21 @@ const region: INodeProperties = {
 	type: 'string',
 	default: '',
 	placeholder: 'e.g. uk',
-	description: 'Region code. Left empty, the API uses uk.',
+	description:
+		'Region code, such as uk or us. Left empty, the API uses uk; an account whose home region is not uk must set one.',
+};
+
+const matchedRegion: INodeProperties = {
+	...region,
+	description:
+		'Region code. The matched boards are served for uk only, which is also what the API uses when this is left empty. For another region, use the Get Raw operation.',
+};
+
+const rawRegion: INodeProperties = {
+	...region,
+	placeholder: 'e.g. us,global',
+	description:
+		'Region code, such as uk or us, or several international codes separated by commas to read them as one board, priced as the regions added together. The uk region is always asked on its own. Left empty, the API uses uk.',
 };
 
 const oddsFormat: INodeProperties = {
@@ -216,7 +230,7 @@ export class OddsRelay implements INodeType {
 		version: [1],
 		subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
 		description:
-			'Read pre-match odds from UK and Irish bookmakers and exchanges: matched boards, raw prices, events and sports',
+			'Read bookmaker odds: UK and Irish matched boards with exchange lay prices, raw prices from more regions, events and sports',
 		defaults: {
 			name: 'OddsRelay',
 		},
@@ -402,7 +416,7 @@ export class OddsRelay implements INodeType {
 				sportsList,
 				...startTimes,
 			]),
-			options('board', 'getMatched', [dateFormat, oddsFormat, region]),
+			options('board', 'getMatched', [dateFormat, oddsFormat, matchedRegion]),
 
 			// ----- Odds: Get Raw Board -----
 			...returnAllAndLimit('board', 'getRaw'),
@@ -454,7 +468,7 @@ export class OddsRelay implements INodeType {
 					description: 'Only prices that changed at or after this time',
 				},
 			]),
-			options('board', 'getRaw', [dateFormat, includeLinks, includeLiquidity, oddsFormat, region]),
+			options('board', 'getRaw', [dateFormat, includeLinks, includeLiquidity, oddsFormat, rawRegion]),
 
 			// ----- Odds: Get Event Odds -----
 			{
@@ -514,6 +528,7 @@ export class OddsRelay implements INodeType {
 
 			// ----- Bookmaker: Get Many -----
 			...returnAllAndLimit('bookmaker', 'getAll'),
+			options('bookmaker', 'getAll', [region]),
 
 			// ----- Coverage: Get -----
 			options('coverage', 'get', [region]),
@@ -544,7 +559,7 @@ export class OddsRelay implements INodeType {
 				const results: INodeListSearchItems[] = [];
 				let cursor = paginationToken;
 				do {
-					const page = await apiGet.call(this, '/v2/sports', { cursor });
+					const page = await apiGet.call(this, '/v2/sports', { region: regionCodes.call(this)[0], cursor });
 					for (const s of rowsOf(page)) {
 						const name =
 							s.group && s.group !== s.title ? `${s.group}: ${s.title}` : String(s.title);
@@ -669,7 +684,7 @@ async function run(this: IExecuteFunctions, op: string, i: number): Promise<IDat
 			return await paged.call(this, '/v2/sports', filters('options'), many(), i);
 
 		case 'bookmaker:getAll':
-			return cut(rowsOf(await apiGet.call(this, '/v2/bookmakers', {}, i)), many());
+			return cut(rowsOf(await apiGet.call(this, '/v2/bookmakers', filters('options'), i)), many());
 
 		case 'coverage:get':
 			return [await apiGet.call(this, '/v2/coverage', filters('options'), i)];
@@ -749,12 +764,32 @@ async function paged(
 	return cut(rows, want);
 }
 
+/**
+ * The codes in the node's Region option, so the pickers list what that region carries: one code, the comma list
+ * the raw board takes, or one `undefined` (the API then uses uk) when it is empty or an expression.
+ */
+function regionCodes(this: ILoadOptionsFunctions): Array<string | undefined> {
+	let value: unknown;
+	try {
+		value = this.getCurrentNodeParameter('options.region');
+	} catch {
+		value = undefined;
+	}
+	const codes = typeof value === 'string' && !value.startsWith('=') ? splitList(value) : [];
+	return codes.length ? codes : [undefined];
+}
+
 async function venueOptions(
 	this: ILoadOptionsFunctions,
 	exchanges?: boolean,
 ): Promise<INodePropertyOptions[]> {
-	const venues = rowsOf(await apiGet.call(this, '/v2/bookmakers'));
-	return venues
+	// The bookmaker list takes one region per call, so a list of regions is read code by code.
+	const byKey = new Map<string, IDataObject>();
+	for (const code of regionCodes.call(this)) {
+		for (const v of rowsOf(await apiGet.call(this, '/v2/bookmakers', { region: code })))
+			byKey.set(String(v.key), v);
+	}
+	return [...byKey.values()]
 		.filter((v) => exchanges === undefined || Boolean(v.is_exchange) === exchanges)
 		.map((v) => ({
 			name:

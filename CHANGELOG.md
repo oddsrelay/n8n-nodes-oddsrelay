@@ -1,6 +1,17 @@
 # Changelog
 
-## 0.1.0 (unreleased)
+## Unreleased
+
+- Regions: the API now serves raw odds for more regions than the UK & Ireland. The bookmaker, exchange and sport
+  pickers follow the operation's **Region** option (they listed `uk` whatever the region was). Board, Get Raw takes
+  a comma list of international codes such as `us,global` and its pickers then merge those regions' lists.
+  Bookmaker, Get Many takes a Region.
+- Region help says what the API does: empty means `uk`, Get Matched is served for `uk` only, and `uk` is asked on
+  its own.
+- The node's description, the README and the listing texts no longer say "pre-match" or UK only. No in-play option
+  yet.
+
+## 0.1.0 (2026-10-14)
 
 First version, written against the OddsRelay API's OpenAPI document `2026-07-08`.
 

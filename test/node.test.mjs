@@ -260,6 +260,19 @@ test('event odds, bookmakers, coverage and usage', async () => {
 		assert.equal(out.length, count ?? body.data.length, file);
 		if (count === 1) assert.deepEqual(out[0].json, body);
 	}
+	// The bookmaker list takes a Region, and the raw board's Region is sent as written, list or not.
+	const books = context(
+		{ resource: 'bookmaker', operation: 'getAll', returnAll: true, options: { region: 'us' } },
+		[ok(fixture('v2-bookmakers.catalogue.json'))],
+	);
+	await execute(books.ctx);
+	assert.deepEqual(books.calls[0].qs, { region: 'us' });
+	const raw = context(
+		{ resource: 'board', operation: 'getRaw', tokenSpend: 'spend', limit: 5, options: { region: 'us,global' } },
+		[page([], null)],
+	);
+	await execute(raw.ctx);
+	assert.equal(raw.calls[0].qs.region, 'us,global');
 });
 
 test('401, 402, 400 and 403 become errors that say what to change', async () => {
@@ -333,6 +346,18 @@ test('list helpers: exchanges, venues and the sport search', async () => {
 	({ ctx } = context({}, [ok(catalogue)]));
 	const venues = await node.methods.loadOptions.getVenues.call(ctx);
 	assert.equal(venues.length, catalogue.data.length);
+
+	// The pickers follow the Region option: a comma list (raw board) is read code by code and merged; an
+	// expression cannot be read while editing, so the API's default region is listed.
+	const listed = context({}, [page([{ key: 'a', name: 'A' }], null), page([{ key: 'a', name: 'A' }, { key: 'b', name: 'B' }], null)]);
+	listed.ctx.getCurrentNodeParameter = (path) => (path === 'options.region' ? 'us, global' : undefined);
+	const merged = await node.methods.loadOptions.getVenues.call(listed.ctx);
+	assert.deepEqual(merged.map((o) => o.value), ['a', 'b']);
+	assert.deepEqual(listed.calls.map((c) => c.qs), [{ region: 'us' }, { region: 'global' }]);
+	const expr = context({}, [ok(catalogue)]);
+	expr.ctx.getCurrentNodeParameter = () => '={{ $json.region }}';
+	await node.methods.loadOptions.getBookmakers.call(expr.ctx);
+	assert.deepEqual(expr.calls[0].qs, {});
 
 	const sports = fixture('v2-sports.page.json');
 	const browse = context({}, [ok(sports)]);
