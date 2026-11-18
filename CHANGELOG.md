@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 (2026-11-18)
 
 - Regions: the API now serves raw odds for more regions than the UK & Ireland. The bookmaker, exchange and sport
   pickers follow the operation's **Region** option (they listed `uk` whatever the region was). Board, Get Raw takes
