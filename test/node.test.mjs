@@ -322,7 +322,7 @@ test('401, 402, 400 and 403 become errors that say what to change', async () => 
 
 	err = await run(400, 'error-400.unknown_bookmaker.json');
 	assert.match(err.message, /Unknown bookmaker 'nope'/);
-	assert.match(err.description, /^Accepted values: 7bet, 888sport/);
+	assert.match(err.description, /^Accepted values: 10bet, 7bet/);
 	assert.equal(err.description.includes(err.message), false, 'the description repeats the message');
 
 	err = await run(403, 'error-403.bookmaker_not_in_plan.json');
