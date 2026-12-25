@@ -47,11 +47,11 @@ export function cleanQuery(qs: IDataObject): IDataObject {
 	return out;
 }
 
-/** Splits a comma list typed by a user ("soccer, tennis") into keys. */
+/** Splits a comma list typed by a user ("soccer, tennis"), or a list from an expression, into keys. */
 export function splitList(value: unknown): string[] {
-	if (Array.isArray(value)) return value.map(String).filter(Boolean);
-	if (typeof value !== 'string') return [];
-	return value
+	const text = Array.isArray(value) ? value.join(',') : value;
+	if (typeof text !== 'string') return [];
+	return text
 		.split(',')
 		.map((s) => s.trim())
 		.filter(Boolean);

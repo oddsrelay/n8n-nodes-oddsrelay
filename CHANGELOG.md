@@ -4,8 +4,8 @@
 
 - The node is found in n8n's nodes panel by what it reads: "betting", "bookmaker", "sportsbook", "football", "horse
   racing" and more. Before, only its own name found it.
-- An **Event IDs** filter with no ID in it, such as an expression that found nothing, stops with an error. It read every
-  event, at the whole board's price.
+- **Board, Get Raw**: an **Event IDs** filter with no ID in it, such as an expression that found nothing, stops with an
+  error. It read every event, at the whole board's price.
 - The description and the README say in plain words what the API serves.
 
 ## 0.2.0 (2026-11-18)

@@ -1,6 +1,6 @@
 # n8n-nodes-oddsrelay
 
-An [n8n](https://n8n.io/) community node for [OddsRelay](https://oddsrelay.io), the sports betting odds API for
+An [n8n](https://n8n.io/) community node for [OddsRelay](https://oddsrelay.io), the sports betting odds API covering
 bookmakers in the UK & Ireland and 20 more regions: raw prices everywhere, and UK and Irish bookmakers matched to
 Betfair, Smarkets and Matchbook lay prices. Read matched boards (bookmaker back
 prices paired with exchange lay prices), the raw board of every price, one event's prices, and the sport, event
