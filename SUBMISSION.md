@@ -72,11 +72,11 @@ author email should be the same address. Then submit the node. Texts for the for
 
 **Repository:** https://github.com/oddsrelay/n8n-nodes-oddsrelay
 
-**Short description** (the node's own, 122 characters):
-Read bookmaker odds: UK and Irish matched boards with exchange lay prices, raw prices from more regions, events and sports
+**Short description** (the node's own, 137 characters):
+Read sports betting odds: UK and Irish matched boards with exchange lay prices, raw bookmaker prices from more regions, events and sports
 
 **Long description:**
-OddsRelay is an odds API for bookmakers in the UK & Ireland and 20 more regions: raw prices everywhere, and UK and
+OddsRelay is a sports betting odds API for bookmakers in the UK & Ireland and 20 more regions: raw prices everywhere, and UK and
 Irish bookmakers matched to Betfair, Smarkets and Matchbook lay prices. This node reads it in any workflow or as an AI Agent tool: matched boards (bookmaker back prices paired
 with exchange lay prices, on Standard, 2Up, Dutching, Each Way, Extra Place and BOG boards), the raw board of every
 bookmaker and exchange price, one event's prices, and the sport, event, bookmaker, coverage and account lists

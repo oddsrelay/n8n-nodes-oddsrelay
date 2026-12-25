@@ -1,13 +1,16 @@
 # n8n-nodes-oddsrelay
 
-An [n8n](https://n8n.io/) community node for [OddsRelay](https://oddsrelay.io), the odds API for bookmakers in the
-UK & Ireland and 20 more regions: raw prices everywhere, and UK and Irish bookmakers matched to Betfair, Smarkets
-and Matchbook lay prices. Read matched boards (bookmaker back
+An [n8n](https://n8n.io/) community node for [OddsRelay](https://oddsrelay.io), the sports betting odds API for
+bookmakers in the UK & Ireland and 20 more regions: raw prices everywhere, and UK and Irish bookmakers matched to
+Betfair, Smarkets and Matchbook lay prices. Read matched boards (bookmaker back
 prices paired with exchange lay prices), the raw board of every price, one event's prices, and the sport, event
 and bookmaker lists behind them, in any workflow or as a tool for an n8n AI Agent.
 
 Every call that spends tokens can ask the API for its price first, which is free, and stop above a cap you set
 for each input item (**Max Tokens**). The cap stays where you set it unless you let an AI Agent's model fill it.
+
+Use it for odds drop alerts, an odds comparison sheet, an arbitrage finder, matched betting pairs or a horse racing
+board.
 
 [Installation](#installation) · [Credentials](#credentials) · [Operations](#operations) ·
 [Token Spend](#token-spend) · [Use with AI agents](#use-with-ai-agents) · [Example workflows](#example-workflows) ·

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1 (2026-12-25)
+
+- The node is found in n8n's nodes panel by what it reads: "betting", "bookmaker", "sportsbook", "football", "horse
+  racing" and more. Before, only its own name found it.
+- The description and the README say in plain words what the API serves.
+
 ## 0.2.0 (2026-11-18)
 
 - Regions: the API now serves raw odds for more regions than the UK & Ireland. The bookmaker, exchange and sport

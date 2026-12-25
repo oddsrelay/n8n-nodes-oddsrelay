@@ -230,7 +230,36 @@ export class OddsRelay implements INodeType {
 		version: [1],
 		subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
 		description:
-			'Read bookmaker odds: UK and Irish matched boards with exchange lay prices, raw prices from more regions, events and sports',
+			'Read sports betting odds: UK and Irish matched boards with exchange lay prices, raw bookmaker prices from more regions, events and sports',
+		// Here and not in OddsRelay.node.json: n8n's list of verified nodes shows only what the code carries, and its
+		// panel searches a node's name and these terms alone.
+		codex: {
+			categories: ['Data & Storage', 'Development'],
+			alias: [
+				'Sports Betting',
+				'Betting Odds',
+				'Sports Odds',
+				'Odds API',
+				'Bookmaker',
+				'Sportsbook',
+				'Betting Exchange',
+				'Matched Betting',
+				'Arbitrage',
+				'Football',
+				'Soccer',
+				'Horse Racing',
+				'Tennis',
+				'Basketball',
+				'NBA',
+				'NFL',
+			],
+			resources: {
+				primaryDocumentation: [{ url: 'https://github.com/oddsrelay/n8n-nodes-oddsrelay#readme' }],
+				credentialDocumentation: [
+					{ url: 'https://github.com/oddsrelay/n8n-nodes-oddsrelay#credentials' },
+				],
+			},
+		},
 		defaults: {
 			name: 'OddsRelay',
 		},

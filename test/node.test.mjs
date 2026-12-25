@@ -52,6 +52,13 @@ function context(params, replies, { items = [{ json: {} }], continueOnFail = fal
 const node = new OddsRelay();
 const execute = (ctx) => node.execute.call(ctx);
 
+test("a builder's words find the node in n8n's panel, which searches its name and these terms alone", () => {
+	const { alias } = new OddsRelay().description.codex ?? {};
+	for (const word of ['Betting', 'Bookmaker', 'Sportsbook', 'Football', 'Horse Racing', 'Arbitrage'])
+		assert.ok(alias?.some((term) => term.includes(word)), word);
+	assert.equal(new Set(alias).size, alias.length);
+});
+
 test('the description is a tool-ready node with one credential', () => {
 	const d = node.description;
 	assert.equal(d.name, 'oddsRelay');

@@ -1,7 +1,7 @@
 {
 	"name": "n8n-nodes-oddsrelay",
-	"version": "0.2.0",
-	"description": "n8n node for the OddsRelay odds API: matched boards, raw bookmaker and exchange prices, events and sports, with a token cap on every call that spends tokens.",
+	"version": "0.2.1",
+	"description": "n8n node for the OddsRelay sports betting odds API: matched boards, raw bookmaker and exchange prices, events and sports, with a token cap on every call that spends tokens.",
 	"license": "MIT",
 	"publishConfig": {
 		"access": "public",
@@ -13,8 +13,17 @@
 		"n8n",
 		"oddsrelay",
 		"odds",
+		"odds api",
+		"sports odds api",
+		"betting odds api",
 		"odds-api",
 		"sports-odds",
+		"sports betting",
+		"betting odds",
+		"bookmaker odds",
+		"arbitrage",
+		"matched betting",
+		"horse racing",
 		"bookmakers",
 		"exchange",
 		"oddsmatcher"
