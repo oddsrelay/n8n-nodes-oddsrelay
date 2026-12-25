@@ -201,7 +201,7 @@ test('raw board asks for no more rows than it returns', async () => {
 	assert.equal(out.length, 2);
 });
 
-test('the raw board refuses an Event IDs filter with no ID in it, which the API reads as every event', async () => {
+test('the raw board refuses an Event IDs filter with no ID in it, which would be left out and read every event', async () => {
 	const board = { resource: 'board', operation: 'getRaw', tokenSpend: 'spend', limit: 5 };
 	for (const empty of ['', ' , ', undefined, null, [], [' ', ',']]) {
 		const { ctx, calls } = context({ ...board, filters: { eventIds: empty } }, []);

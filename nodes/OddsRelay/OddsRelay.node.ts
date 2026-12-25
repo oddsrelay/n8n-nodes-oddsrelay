@@ -658,8 +658,8 @@ async function run(this: IExecuteFunctions, op: string, i: number): Promise<IDat
 		case 'board:getRaw': {
 			const f = filters('filters');
 			const eventIds = splitList(f.eventIds);
-			// A filter that was added but holds no ID, such as an expression that found nothing: the API reads it as
-			// every event, at the whole board's price.
+			// A filter that was added but holds no ID, such as an expression that found nothing. apiGet leaves an empty
+			// list out, and that asks for every event, at the whole board's price.
 			if ('eventIds' in f && !eventIds.length) {
 				throw new NodeOperationError(this.getNode(), "'Event IDs' is empty", {
 					itemIndex: i,
