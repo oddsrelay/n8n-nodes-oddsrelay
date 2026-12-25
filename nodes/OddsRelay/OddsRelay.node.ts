@@ -636,6 +636,17 @@ async function run(this: IExecuteFunctions, op: string, i: number): Promise<IDat
 		returnAll: this.getNodeParameter('returnAll', i, false) as boolean,
 		limit: this.getNodeParameter('limit', i, 50) as number,
 	});
+	// An Event IDs filter that was added but holds no ID, such as an expression that found nothing, is refused:
+	// the API reads it as every event, at the whole board's price.
+	const eventIds = (f: IDataObject) => {
+		if (!('eventIds' in f)) return undefined;
+		const ids = splitList(f.eventIds);
+		if (ids.length) return ids;
+		throw new NodeOperationError(this.getNode(), "'Event IDs' is empty", {
+			itemIndex: i,
+			description: 'Enter at least one event ID, or remove the filter to read every event.',
+		});
+	};
 
 	switch (op) {
 		case 'board:getMatched': {
@@ -664,7 +675,7 @@ async function run(this: IExecuteFunctions, op: string, i: number): Promise<IDat
 				sports: splitList(f.sports),
 				leagues: splitList(f.leagues),
 				markets: splitList(f.markets),
-				eventIds: splitList(f.eventIds),
+				eventIds: eventIds(f),
 				bookmakers: f.bookmakers,
 				requireBookmakers: f.requireBookmakers,
 				updatedSince: isoTime(f.updatedSince),
@@ -704,7 +715,7 @@ async function run(this: IExecuteFunctions, op: string, i: number): Promise<IDat
 				...timeFilters(f),
 				...filters('options'),
 				sport,
-				eventIds: splitList(f.eventIds),
+				eventIds: eventIds(f),
 			};
 			return await paged.call(this, '/v2/events', qs, many(), i);
 		}

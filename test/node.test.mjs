@@ -201,6 +201,20 @@ test('raw board asks for no more rows than it returns', async () => {
 	assert.equal(out.length, 2);
 });
 
+test('an Event IDs filter with no ID in it is refused, not read as every event', async () => {
+	const board = { resource: 'board', operation: 'getRaw', tokenSpend: 'spend', limit: 5 };
+	const events = { resource: 'event', operation: 'getAll', sport: 'darts', limit: 5 };
+	for (const empty of ['', ' , ', undefined, null, []])
+		for (const params of [board, events]) {
+			const { ctx, calls } = context({ ...params, filters: { eventIds: empty } }, []);
+			await assert.rejects(execute(ctx), /'Event IDs' is empty/);
+			assert.equal(calls.length, 0);
+		}
+	const { ctx, calls } = context({ ...board, filters: { eventIds: 'a, b' } }, [page([], null)]);
+	await execute(ctx);
+	assert.equal(calls[0].qs.eventIds, 'a,b');
+});
+
 test('events: the sport comes from the resource locator; one page is enough for the limit', async () => {
 	const events = fixture('v2-events.page.json');
 	const { ctx, calls } = context(
