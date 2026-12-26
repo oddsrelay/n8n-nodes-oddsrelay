@@ -120,7 +120,7 @@ const marketsList: INodeProperties = {
 	default: '',
 	placeholder: 'e.g. h2h',
 	description:
-		'Comma-separated market keys. With none, the Standard, Dutching and Raw boards charge for every market. The Coverage resource lists the keys each board carries.',
+		'Comma-separated market keys. With none, the Standard, Dutching and Raw boards charge for every market. A key the API does not know is refused with the list of those it does.',
 };
 
 const eventIdsList: INodeProperties = {
@@ -329,7 +329,8 @@ export class OddsRelay implements INodeType {
 					{
 						name: 'Get Odds',
 						value: 'getOdds',
-						description: "Get one event's prices at every bookmaker and exchange that carries it",
+						description:
+							"Get one event's prices at every bookmaker and exchange, in every market (to pay for fewer markets, use Get Raw with Event IDs)",
 						action: 'Get event odds',
 					},
 				],

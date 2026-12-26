@@ -41,7 +41,7 @@ encrypted, and the node never writes it to its output or its error messages.
 | Board | Get Matched | One item per event on a matched board: Standard, 2Up, Dutching, Each Way, Extra Place or BOG. Filter by sports, bookmakers, exchanges, markets and start time | Spends; Token Spend applies |
 | Board | Get Raw | One item per event with every bookmaker and exchange price. Filter by sports, leagues, bookmakers, markets, event IDs, start time and last change; paged | Spends; Token Spend applies |
 | Event | Get Many | The upcoming events of one sport, with their IDs; paged | None |
-| Event | Get Odds | One event's prices at every bookmaker and exchange that carries it | Spends; Token Spend applies |
+| Event | Get Odds | One event's prices at every bookmaker and exchange that carries it, in every market. To pay for fewer, use Get Raw with Event IDs | Spends; Token Spend applies |
 | Sport | Get Many | Sport and competition keys, for the sport filters; paged | None |
 | Bookmaker | Get Many | Bookmaker and exchange keys, for the bookmaker filters | None |
 | Coverage | Get | Which bookmakers and exchanges carry which sports on each board | None |
