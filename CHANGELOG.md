@@ -1,9 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.2.2 (2026-12-26)
 
-- The **Markets** filter says what leaving it out costs: the Standard, Dutching and Raw boards then charge for every
-  market. The error for a call priced above Max Tokens names the markets first.
+- The node says how to pay for less. The **Markets** filter says that the Standard, Dutching and Raw boards charge for
+  every market when it is left out, and **Event, Get Odds** says how to read one event in fewer markets.
+- The error for a call priced above Max Tokens names the markets first.
 
 ## 0.2.1 (2026-12-25)
 
