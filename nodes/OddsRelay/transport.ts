@@ -204,7 +204,7 @@ export class OverBudgetError extends NodeOperationError {
 			{
 				itemIndex,
 				description:
-					"Nothing was spent on it. Narrow the filters (fewer bookmakers, one sport, a shorter time window), or raise 'Max Tokens'.",
+					"Nothing was spent on it. Narrow the filters (the markets you want, one sport, fewer bookmakers), or raise 'Max Tokens'.",
 			},
 		);
 		this.quote = quote;

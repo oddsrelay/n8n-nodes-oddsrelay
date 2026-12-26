@@ -66,7 +66,8 @@ setting decides how:
   of filters costs before you schedule it.
 - **No Check**: makes the call without asking its price.
 
-The price is set by the filters you send: one sport and a few bookmakers cost less than a whole board.
+The price is set by the filters you send: one sport, one market and a few bookmakers cost less than a whole board.
+With no **Markets** filter, the Standard, Dutching and Raw boards charge for every market.
 Cutting the output with Limit on Get Matched does not change the price; on Get Raw, Limit sets the page size, so a
 smaller Limit is cheaper.
 

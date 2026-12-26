@@ -101,8 +101,8 @@ keeps the default cap.
 1. Create an OddsRelay API credential with the key; the credential test reads `/v2/usage`, which costs no tokens.
 2. Account, Get Usage: one item with the plan and balance.
 3. Bookmaker, Get Many and Sport, Get Many: free lists.
-4. Board, Get Matched, Standard, Sports `soccer`, Bookmakers Ladbrokes and William Hill, Token Spend Check Price First: priced first,
-   then one item per event. With no filters it stops with the price above Max Tokens and spends nothing.
+4. Board, Get Matched, Standard, Sports `soccer`, Markets `h2h`, Bookmakers Ladbrokes and William Hill, Token Spend Check
+   Price First: priced first, then one item per event. With no filters it stops with the price above Max Tokens and spends nothing.
 5. Import `examples/matched-board.json` for a ready workflow.
 
 **Demo video** (if asked; a short screen recording, a minute or two): the credential test passing; Account, Get Usage;

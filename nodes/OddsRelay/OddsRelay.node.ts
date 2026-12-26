@@ -120,7 +120,7 @@ const marketsList: INodeProperties = {
 	default: '',
 	placeholder: 'e.g. h2h',
 	description:
-		'Comma-separated market keys. The Coverage resource lists the keys each board carries.',
+		'Comma-separated market keys. With none, the Standard, Dutching and Raw boards charge for every market. The Coverage resource lists the keys each board carries.',
 };
 
 const eventIdsList: INodeProperties = {

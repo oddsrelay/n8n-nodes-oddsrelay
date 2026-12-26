@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- The **Markets** filter says what leaving it out costs: the Standard, Dutching and Raw boards then charge for every
+  market. The error for a call priced above Max Tokens names the markets first.
+
 ## 0.2.1 (2026-12-25)
 
 - The node is found in n8n's nodes panel by what it reads: "betting", "bookmaker", "sportsbook", "football", "horse
